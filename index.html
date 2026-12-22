@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLFRF Closeout Check, sample run | MuniLink</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Outfit:wght@100..900&display=swap">
+
+<meta name="description" content="A sample run of MuniLink's SLFRF Closeout Check on a made-up town, Sample Creek. Sample data only.">
+<meta name="theme-color" content="#020617">
+<link rel="icon" href="https://raw.githubusercontent.com/Slyvester-cyber/MuniLink-Landing-page/main/assets/munilink-logo.png">
+<style>
+/* Outfit and Inter, SIL Open Font License 1.1 */
+:root{
+  color-scheme:dark;
+  --bg:#020617; --card:#0f172a; --raised:#131d31; --line:#263449;
+  --head:#e2e8f0; --muted:#94a3b8;
+  --accent:#22d3ee; --accent-hi:#67e8f9; --on-accent:#020617;
+  --ok:#4ade80; --miss:#fca5a5; --ask:#fbbf24;
+  --miss-row:#2c1420; --miss-line:#54232f; --ask-row:#281f12; --ask-line:#50401b;
+  --band:#b91c1c;
+  --r-card:14px; --r-ctl:8px;
+  --display:"Outfit",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:1rem;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--head);font:400 1rem/1.5 "Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+a{color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{color:var(--accent-hi)}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+h1,h2,.top b{font-family:var(--display)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.i{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+.notice{background:var(--band);color:#fff;font-size:.875rem;font-weight:500}
+.notice .wrap{padding-block:8px}
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-block:12px}
+.top img{width:40px;height:auto;display:block}
+.top b{display:block;font-size:1.125rem;font-weight:600;line-height:1.2}
+.top span{font-size:.875rem;color:var(--muted)}
+
+.main{display:grid;grid-template-columns:336px minmax(0,1fr);gap:0 28px;padding-block:20px 56px;align-items:start}
+.intro{grid-column:1/-1;padding-bottom:18px}
+h1{font-size:clamp(1.7rem,1.25rem + 1.8vw,2.4rem);line-height:1.12;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+.intro p{margin-top:8px;max-width:66ch;color:var(--muted)}
+
+/* summary */
+.sum{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:16px 20px 18px}
+.town{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.town h2{font-size:1.25rem;font-weight:600}
+.town span{font-size:.875rem;color:var(--muted)}
+.facts{font-size:.875rem;margin-top:6px}
+.facts div{display:flex;justify-content:space-between;gap:12px;padding-block:3px}
+.facts dt{color:var(--muted)}
+.facts dd{text-align:right;font-variant-numeric:tabular-nums}
+.pct{display:flex;align-items:baseline;gap:10px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
+.pct b{font-family:var(--display);font-size:4.25rem;line-height:1;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.pct span{font-size:1rem;line-height:1.3}
+.pct small{display:block;font-size:.875rem;color:var(--muted)}
+.cells{display:flex;gap:3px;margin-top:12px}
+.cells i{flex:1;height:18px;border:1.5px solid #475a78;background:transparent;border-radius:3px}
+.cells i.gap{margin-left:7px}
+.cells i.now{border-color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.cells i.ok{background:var(--ok);border-color:var(--ok)}
+.cells i.miss{background:linear-gradient(to top right,transparent 43%,#7f1d1d 43% 57%,transparent 57%) var(--miss);border-color:var(--miss)}
+.cells i.ask{background:var(--ask);border-color:var(--ask)}
+.tally{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.tally button{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;background:var(--raised);border:1px solid var(--line);border-radius:var(--r-ctl);padding:8px 9px;min-height:44px;font-size:.8125rem;line-height:1.25}
+.tally b{display:flex;align-items:center;gap:5px;font-family:var(--display);font-size:1.5rem;line-height:1.15;font-weight:600;font-variant-numeric:tabular-nums}
+.tally .i{width:.75em;height:.75em}
+.tally .ok b{color:var(--ok)} .tally .miss b{color:var(--miss)} .tally .ask b{color:var(--ask)}
+.tally button:hover:not(:disabled){border-color:var(--muted)}
+.tally button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.tally button:disabled{cursor:default}
+.say{font-size:.9375rem;margin-top:12px;min-height:3em}
+.acts{display:flex;gap:8px;margin-top:12px}
+.btn{min-height:46px;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);font-weight:600;padding:10px 20px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{background:var(--accent-hi);border-color:var(--accent-hi);color:var(--on-accent)}
+.btn.alt{background:transparent;color:var(--head);border-color:#475a78}
+.btn.alt:hover{border-color:var(--accent);background:transparent;color:var(--accent)}
+.acts .btn{flex:1;padding-inline:12px}
+
+/* checklist */
+.bar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-height:28px;padding-inline:2px}
+.bar p{font-size:.9375rem;color:var(--muted)}
+.bar button{background:none;border:0;padding:8px 0;margin:-8px 0;color:var(--accent);text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px;white-space:nowrap}
+.bar button:hover{color:var(--accent-hi)}
+.grp{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden}
+.bar + .grp{margin-top:4px}
+.grp h2{font-size:1.1875rem;font-weight:600;padding:11px 16px 10px}
+.grp > p{font-size:.875rem;color:var(--muted);padding:0 16px 11px;margin-top:-4px}
+.grp ol{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:0 10px;padding:9px 16px 9px 12px;border-top:1px solid var(--line)}
+.row .n{font-size:.875rem;line-height:1.5rem;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+.row h3{font-size:1rem;font-weight:600;line-height:1.5rem}
+.st{display:flex;align-items:center;gap:6px;font-size:.875rem;font-weight:600;line-height:1.5rem;white-space:nowrap;color:var(--muted)}
+.st .i{width:1.15em;height:1.15em}
+.row.wait .st{font-weight:400}
+.row.now{background:var(--raised)}
+.row.now .st{color:var(--accent)}
+.row.ok .st{color:var(--ok)} .row.miss .st{color:var(--miss)} .row.ask .st{color:var(--ask)}
+.row.miss{background:var(--miss-row);border-top-color:var(--miss-line)} .row.ask{background:var(--ask-row);border-top-color:var(--ask-line)}
+.more{grid-column:2/-1;display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .22s ease-out}
+.more > div{overflow:hidden;min-height:0}
+.row.ok .more,.row.miss .more,.row.ask .more{grid-template-rows:1fr;visibility:visible}
+.doc{margin-top:3px;font-size:.9375rem;line-height:1.65;overflow-wrap:anywhere}
+.doc b{font-weight:600}
+.doc .pg{display:inline-block;font-weight:600;white-space:nowrap;background:var(--line);border-radius:var(--r-ctl);padding:0 8px}
+.row.ask .pg{background:var(--ask-line)}
+.shows{font-size:.9375rem;color:#b6c2d3}
+.none{margin-top:3px;font-size:.9375rem;font-weight:600;color:var(--miss)}
+.next{font-size:.9375rem;margin-top:4px}
+.next b{font-weight:600}
+.rule{font-size:.8125rem;color:var(--muted);margin-top:4px;padding-bottom:2px}
+.caveat{margin-top:18px;padding-inline:2px;font-size:.9375rem;max-width:68ch;color:var(--muted)}
+
+.about{border-top:1px solid var(--line)}
+.about .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;padding-block:36px 44px;align-items:start}
+.about .wrap > div{padding:22px 24px 24px}
+.about .wrap > div:first-child{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card)}
+.about h2{font-size:1.375rem;font-weight:600;line-height:1.25}
+.about p{margin-top:8px;max-width:62ch;color:var(--muted)}
+.about .btn{margin-top:18px}
+.about .plain h2:not(:first-child){margin-top:22px}
+footer{border-top:1px solid var(--line)}
+footer .wrap{padding-block:18px 24px;font-size:.9375rem}
+footer b{font-weight:600}
+footer p + p{margin-top:4px;color:var(--muted);font-size:.875rem}
+
+@media (max-width:900px){
+  .main{grid-template-columns:minmax(0,1fr)}
+  .sum{position:static;margin-bottom:22px}
+  .about .wrap{grid-template-columns:minmax(0,1fr);gap:8px}
+  .about .plain{padding-inline:2px!important}
+}
+@media (max-width:560px){
+  .wrap{padding-inline:16px}
+  .main{padding-block:20px 40px}
+  .intro{padding-bottom:18px}
+  .sum{padding:14px 14px 16px}
+  .grp h2{padding-inline:12px} .grp > p{padding-inline:12px}
+  .row{grid-template-columns:20px minmax(0,1fr);padding-inline:8px 12px}
+  .row .st{grid-column:2;grid-row:1;line-height:1.35rem}
+  .row .n{grid-row:1;line-height:1.35rem}
+  .row h3{grid-column:2;line-height:1.35}
+  .row.wait,.row.now{grid-template-columns:20px minmax(0,1fr) auto}
+  .row.wait .st,.row.now .st{grid-column:3}
+  .more{grid-column:2}
+  .about .wrap{padding-block:24px 32px}
+  .about .wrap > div{padding:18px 16px 20px}
+}
+@media (prefers-reduced-motion:reduce){.more{transition:none}}
+
+/* Paper stays light: dark ink on white, same words. */
+@page{margin:14mm 13mm 16mm;@bottom-left{content:"Sample data only. Guidance only, not an audit opinion.";font:8pt Arial,sans-serif}@bottom-right{content:counter(page) " / " counter(pages);font:8pt Arial,sans-serif}}
+@media print{
+  :root{color-scheme:light;--bg:#fff;--card:#fff;--raised:#fff;--line:#c3ccd8;--head:#020617;--muted:#475569;--accent:#0e6478;--ok:#166534;--miss:#b91c1c;--ask:#854d0e;--miss-row:#fff;--ask-row:#fff;--miss-line:#c3ccd8;--ask-line:#f3e2b4}
+  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  body{font-size:9.5pt;line-height:1.38}
+  .wrap{max-width:none;padding-inline:0}
+  .notice,footer{background:#fff;color:#000;border-block:1px solid #000}
+  footer p + p{color:#000}
+  .acts,.bar,.about .btn{display:none}
+  .main{display:block;padding-block:12px}
+  .intro{padding-bottom:10px}
+  h1{font-size:17pt}
+  .sum{position:static;margin-bottom:12px;padding:10px 14px;break-inside:avoid}
+  .tally{display:flex}
+  .tally button{flex:1;display:block}
+  .pct b{font-size:34pt}
+  .cells i.miss{background:linear-gradient(to top right,transparent 43%,#fff 43% 57%,transparent 57%) var(--miss)}
+  .cells i.ask{background:#d99a1c;border-color:var(--ask)}
+  .say{min-height:0}
+  .grp{border:0;border-radius:0;overflow:visible}
+  .grp h2{break-after:avoid;font-size:11.5pt;padding:0 0 5px;border-bottom:2px solid var(--head)}
+  .grp > p{break-after:avoid;padding:6px 0;margin:0}
+  .row{display:block;position:relative;padding:5px 0 5px 32px;break-inside:avoid}
+  .row:first-child{border-top:0}
+  .grp > p + ol .row:first-child{border-top:1px solid var(--line)}
+  .row .n,.row h3,.row .st{font-size:9.5pt;line-height:1.38}
+  .row .n{position:absolute;left:0;top:5px;width:22px}
+  .row .st{position:absolute;right:0;top:5px}
+  .row h3{padding-right:120px}
+  .shows{color:#334155}
+  .doc .pg{background:#e2e8f0} .row.ask .pg{background:#f3e2b4}
+  .doc,.shows,.none,.next,.caveat,.grp > p{font-size:9pt}
+  .rule{font-size:8pt}
+  .more{display:block;visibility:visible;transition:none}
+  .about{break-inside:avoid}
+  .about .wrap{padding-block:12px;grid-template-columns:1.25fr 1fr;gap:24px}
+  .about .wrap > div,.about .wrap > div:first-child{padding:0;border:0}
+  .about h2{font-size:11.5pt}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ok" viewBox="0 0 24 24"><path d="M4 13l5.5 5.5L20.5 6"/></symbol>
+  <symbol id="miss" viewBox="0 0 24 24"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></symbol>
+  <symbol id="ask" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c.6-4.6 3.6-7 8-7s7.4 2.4 8 7"/></symbol>
+  <symbol id="wait" viewBox="0 0 24 24"><rect x="4.500" y="4.500" width="15" height="15" rx="1" stroke-width="1.700"/></symbol>
+</svg>
+
+<div class="notice"><div class="wrap">Sample data. Sample Creek is a made-up town, and every record below is invented.</div></div>
+<header class="top"><div class="wrap">
+  <img src="https://raw.githubusercontent.com/Slyvester-cyber/MuniLink-Landing-page/main/assets/munilink-logo.png" alt="" width="40" height="38">
+  <div><b>MuniLink</b><span>SLFRF Closeout Check, sample run</span></div>
+</div></header>
+
+<main class="wrap main">
+  <div class="intro">
+    <h1>What is in the closeout file, and what isn’t</h1>
+    <p>The check looks for 17 records behind one town’s SLFRF award. Each one ends with the document and page it rests on, or a plain note that it is missing.</p>
+  </div>
+
+  <section class="sum" aria-label="Result">
+    <div class="town"><h2>Sample Creek</h2><span>Fictional town</span></div>
+    <dl class="facts">
+      <div><dt>SLFRF award (ALN 21.027)</dt><dd>$1,240,000</dd></div>
+      <div><dt>Spent by Nov 30, 2026</dt><dd>$1,198,400</dd></div>
+      <div><dt>Sample run dated</dt><dd>Dec 14, 2026</dd></div>
+      <div><dt>Final P&amp;E report due</dt><dd><b>Apr 30, 2027</b></dd></div>
+    </dl>
+    <div class="pct"><b id="pct">0%</b><span>on file<small id="of">0 of 17 records</small></span></div>
+    <div class="cells" id="cells" aria-hidden="true"></div>
+    <div class="tally" role="group" aria-label="Show only">
+      <button type="button" class="ok" data-f="ok" aria-pressed="false" disabled><b><svg class="i" aria-hidden="true"><use href="#ok"/></svg><span id="c-ok">0</span></b>on file</button>
+      <button type="button" class="miss" data-f="miss" aria-pressed="false" disabled><b><svg class="i" aria-hidden="true"><use href="#miss"/></svg><span id="c-miss">0</span></b>missing</button>
+      <button type="button" class="ask" data-f="ask" aria-pressed="false" disabled><b><svg class="i" aria-hidden="true"><use href="#ask"/></svg><span id="c-ask">0</span></b>need a person</button>
+    </div>
+    <div class="acts">
+      <button type="button" class="btn" id="run">Run the check</button>
+      <button type="button" class="btn alt" id="print">Print</button>
+    </div>
+    <p class="say" id="say" role="status">Nothing checked yet. A run takes about seven seconds.</p>
+  </section>
+
+  <section id="list" aria-label="Checklist">
+    <div class="bar"><p id="showing">17 records to check</p><button type="button" id="all" hidden>Show all 17</button></div>
+    <noscript><p>This sample run needs JavaScript turned on. Nothing is sent anywhere: all the data is inside this page.</p></noscript>
+  </section>
+</main>
+
+<section class="about"><div class="wrap">
+  <div>
+    <h2>SLFRF Closeout Check: $1,950, fixed fee</h2>
+    <p>On a real file, a person does this reading. You get written findings and an action memo within 5 business days of MuniLink receiving your records. Your officials keep every sign-off, and MuniLink never submits in the Treasury Portal for you.</p>
+    <p>Special districts usually hold SLFRF money as a subrecipient, so you report to the government that passed it to you. The spending and procurement checks still apply. The Treasury Portal ones belong to that government.</p>
+    <a class="btn" href="https://cal.com/munilink/munilink-discovery-call" target="_blank" rel="noopener">Book a 15-minute call<span class="vh"> (opens in a new tab)</span></a>
+  </div>
+  <div class="plain">
+    <h2>No client results yet</h2>
+    <p>MuniLink has no client results, statistics or testimonials to show yet. This page uses an invented town to show the method instead.</p>
+    <h2>What this page does</h2>
+    <p>It replays one stored example. It doesn’t read your files, ask for any details or send anything.</p>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p><b>Sample data only. Guidance only, not an audit opinion.</b></p>
+  <p>Rules checked against US Treasury’s SLFRF guidance and 2 CFR 200 on December 22, 2026. Treasury’s current guidance governs.</p>
+</div></footer>
+
+<script>
+(function(){
+"use strict";
+var FAQ="https://home.treasury.gov/system/files/136/SLFRF-Final-Rule-FAQ.pdf",
+    GUIDE="https://home.treasury.gov/system/files/136/closeout-how-to-guide-sept-2025.pdf",
+    CFR="https://www.ecfr.gov/current/title-2/section-";
+/* All sample data. s: ok = on file, miss = missing, ask = needs a person. */
+var GROUPS=[
+ {t:"Award and Treasury Portal",items:[
+  {s:"ok",n:"Signed Award Terms and Conditions",d:"Award Terms and Conditions, signed.pdf",p:"p. 7",x:"Signed by the mayor. The Portal shows it as uploaded.",r:"Treasury Closeout How To Guide, p. 12",u:GUIDE},
+  {s:"ok",n:"Latest Project and Expenditure report submitted",d:"P&E report 2026, confirmation.pdf",p:"p. 1",x:"Status: Submitted, April 22, 2026. Covers spending through March 31, 2026.",r:"Treasury Closeout How To Guide, p. 11",u:GUIDE},
+  {s:"ok",n:"SAM.gov registration active through final reports",d:"SAM.gov entity record.pdf",p:"p. 1",x:"Active. Expires August 19, 2027, after the final report is due.",r:"Treasury Closeout How To Guide, p. 13",u:GUIDE},
+  {s:"ask",n:"Portal roles are current",d:"Treasury Portal user list.pdf",p:"p. 1",x:"The only Account Administrator listed is the former town clerk.",a:"Name who can submit the final report, then update the role.",o:"Town administrator",r:"Treasury Closeout How To Guide, p. 15",u:GUIDE}
+ ]},
+ {t:"Spending",items:[
+  {s:"ok",n:"Whole award obligated by December 31, 2024",d:"Obligation schedule.pdf",p:"p. 2",x:"$1,240,000 obligated. Last entry is dated June 18, 2024.",r:"SLFRF FAQ 14.6",u:FAQ},
+  {s:"ask",n:"Whole award spent by December 31, 2026",d:"SLFRF general ledger, Nov 2026.pdf",p:"p. 9",x:"$41,600 is obligated but not yet spent.",a:"Confirm the last water main invoice will be paid by December 31, or whether the money can move to another eligible project.",o:"Finance director",r:"SLFRF FAQ 17.19 and 17.24",u:FAQ},
+  {s:"ask",n:"Ledger ties to the Project and Expenditure report",d:"SLFRF general ledger, Mar 2026.pdf",p:"p. 6",d2:"P&E report 2026.pdf",p2:"p. 4",x:"Ledger: $1,031,250. Report: $1,018,750. The ledger is $12,500 higher.",a:"Explain the $12,500, then correct whichever record is wrong.",o:"Finance director",r:"2 CFR 200.302(b)",u:CFR+"200.302"},
+  {s:"ok",n:"Award listed on the schedule of federal expenditures",d:"FY2025 single audit report.pdf",p:"p. 41",x:"ALN 21.027 is listed, with $768,200 spent in the year.",r:"2 CFR 200.510(b)",u:CFR+"200.510"},
+  {s:"miss",n:"Source document behind each ledger payment",m:"Missing. No invoice or receipt found for voucher 3127, $27,600.",a:"Find the invoice, or ask the vendor for a copy.",o:"Accounts payable",r:"2 CFR 200.302(b)(3)",u:CFR+"200.302"},
+  {s:"ask",n:"Uncashed checks dealt with",d:"Outstanding check list, Nov 2026.pdf",p:"p. 1",x:"Check 20418 for $3,180, dated May 6, 2026, has not cleared.",a:"Decide whether to reissue it. If it is still uncashed after April 30, 2027, it no longer counts as spent.",o:"Treasurer",r:"SLFRF FAQ 17.27 and 17.28",u:FAQ},
+  {s:"ask",n:"Property decision written down",d:"Project closeout memo, water main.pdf",p:"p. 3",x:"Describes the new main. Doesn’t say if it is public benefit property.",a:"Decide and document it. The answer sets whether Treasury needs a property report.",o:"Town administrator",r:"SLFRF FAQ 18.1 and 18.5",u:FAQ}
+ ]},
+ {t:"Procurement file: water main contract 2023-07",note:"$742,300, sealed bids. These standards apply because the project was not reported under revenue loss, which is exempt from them (SLFRF FAQ 13.15).",items:[
+  {s:"ok",n:"Written purchasing procedures",d:"Purchasing policy.pdf",p:"p. 4",x:"Sets the bid method for contracts of this size.",r:"2 CFR 200.318(a)",u:CFR+"200.318"},
+  {s:"ok",n:"Bid publicly advertised",d:"Invitation for bids 2023-07.pdf",p:"p. 2",x:"Newspaper affidavit: published June 21, 2023. Bids opened July 20, 2023.",r:"2 CFR 200.320(b)(1)",u:CFR+"200.320"},
+  {s:"miss",n:"Reason for each rejected bid",m:"Missing. Three bids came in and one was rejected. No written reason found.",a:"Ask the project engineer for the bid evaluation. If there isn’t one, record the gap. Don’t backdate a new one.",o:"Town clerk",r:"2 CFR 200.320(b)(1)(ii)(E)",u:CFR+"200.320"},
+  {s:"miss",n:"Independent estimate and price analysis",m:"Missing. No cost estimate from before bids opened, and no price analysis.",a:"Look for the engineer’s estimate dated before July 20, 2023.",o:"Project engineer",r:"2 CFR 200.324(a)",u:CFR+"200.324"},
+  {s:"miss",n:"Contractor checked for debarment",m:"Missing. No SAM.gov search, vendor certification or contract clause found.",a:"Look for a search dated before the award. If there isn’t one, run it now, file it under today’s date and note the gap.",o:"Purchasing",r:"2 CFR 200.214 and 180.300",u:CFR+"200.214"},
+  {s:"ask",n:"Required federal contract clauses",d:"Contract 2023-07, signed.pdf",p:"p. 22",x:"Six federal clauses are listed.",a:"Confirm whether these are all the clauses this contract needed.",o:"Town attorney",r:"2 CFR 200.327 and Appendix II",u:CFR+"200.327"}
+ ]}
+];
+var LABEL={ok:"On file",miss:"Missing",ask:"Needs a person",wait:"Not checked",now:"Checking"};
+var PACE={ok:330,ask:420,miss:590};
+var $=function(id){return document.getElementById(id)};
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function icon(s){return '<svg class="i" aria-hidden="true"><use href="#'+s+'"/></svg>'}
+
+var items=[],html="",cells="",n=0;
+GROUPS.forEach(function(g,gi){
+  html+='<div class="grp"><h2>'+esc(g.t)+'</h2>'+(g.note?'<p>'+esc(g.note)+'</p>':'')+'<ol>';
+  g.items.forEach(function(it,ii){
+    n++; items.push(it);
+    var ev=it.s==="miss"
+      ? '<p class="none">'+esc(it.m)+'</p>'
+      : '<p class="doc"><b>'+esc(it.d)+'</b> <span class="pg">'+it.p+'</span>'+(it.d2?'<br><b>'+esc(it.d2)+'</b> <span class="pg">'+it.p2+'</span>':'')+'</p><p class="shows">'+esc(it.x)+'</p>';
+    if(it.a) ev+='<p class="next"><b>'+esc(it.o)+':</b> '+esc(it.a)+'</p>';
+    ev+='<p class="rule">Rule: <a href="'+it.u+'" target="_blank" rel="noopener">'+esc(it.r)+'</a></p>';
+    html+='<li class="row wait"><span class="n">'+n+'</span><h3>'+esc(it.n)+'</h3><span class="st"></span><div class="more"><div>'+ev+'</div></div></li>';
+    cells+='<i'+(gi&&!ii?' class="gap"':'')+'></i>';
+  });
+  html+='</ol></div>';
+});
+html+='<p class="caveat" id="caveat" hidden>A missing record doesn’t prove a step was skipped. It means the file can’t show it when an auditor asks.</p>';
+$("list").insertAdjacentHTML("beforeend",html);
+$("cells").innerHTML=cells;
+var rows=[].slice.call(document.querySelectorAll(".row")),
+    boxes=[].slice.call($("cells").children),
+    groups=[].slice.call(document.querySelectorAll(".grp")),
+    tabs=[].slice.call(document.querySelectorAll(".tally button")),
+    TOTAL=items.length, timer=null, at=0, filter=null;
+
+function mark(i,s){
+  rows[i].className="row "+s;
+  rows[i].querySelector(".st").innerHTML=icon(s==="now"?"wait":s)+LABEL[s];
+  boxes[i].className=(boxes[i].classList.contains("gap")?"gap ":"")+(s==="wait"?"":s);
+}
+function count(){
+  var c={ok:0,miss:0,ask:0};
+  for(var i=0;i<at;i++) c[items[i].s]++;
+  ["ok","miss","ask"].forEach(function(k){$("c-"+k).textContent=c[k]});
+  $("pct").textContent=Math.round(c.ok/TOTAL*100)+"%";
+  $("of").textContent=c.ok+" of "+TOTAL+" records";
+  return c;
+}
+function show(f){
+  filter=f;
+  rows.forEach(function(r,i){r.hidden=!!f&&items[i].s!==f; r.style.display=r.hidden?"none":""});
+  groups.forEach(function(g){g.style.display=g.querySelector(".row:not([hidden])")?"":"none"});
+  tabs.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.f===f))});
+  $("all").hidden=!f;
+  var k=f?items.filter(function(x){return x.s===f}).length:TOTAL;
+  $("showing").textContent=f?"Showing "+k+" of "+TOTAL+": "+LABEL[f].toLowerCase():(at===TOTAL?TOTAL+" records checked":TOTAL+" records to check");
+}
+function finish(){
+  clearTimeout(timer); timer=null;
+  while(at<TOTAL){mark(at,items[at].s);at++}
+  var c=count();
+  $("say").innerHTML="<b>"+(c.miss+c.ask)+" of "+TOTAL+" records need work</b> before the final report is due on April 30, 2027.";
+  $("run").textContent="Run again";
+  tabs.forEach(function(b){b.disabled=false});
+  $("caveat").hidden=false;
+  show(filter);
+}
+function reset(){
+  clearTimeout(timer); timer=null; at=0;
+  for(var i=0;i<TOTAL;i++) mark(i,"wait");
+  tabs.forEach(function(b){b.disabled=true});
+  $("caveat").hidden=true;
+  count(); show(null);
+}
+function step(){
+  if(at>=TOTAL) return finish();
+  mark(at,"now");
+  timer=setTimeout(function(){mark(at,items[at].s);at++;count();step()},PACE[items[at].s]);
+}
+$("run").addEventListener("click",function(){
+  if(timer) return finish();
+  reset();
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return finish();
+  $("say").textContent="Checking Sample Creek’s 17 records.";
+  $("run").textContent="Skip to result";
+  step();
+});
+tabs.forEach(function(b){b.addEventListener("click",function(){show(filter===b.dataset.f?null:b.dataset.f)})});
+$("all").addEventListener("click",function(){show(null)});
+/* Paper always carries the finished run, whatever the screen shows. */
+var kept=null;
+addEventListener("beforeprint",function(){kept=filter;finish();show(null)});
+addEventListener("afterprint",function(){show(kept)});
+$("print").addEventListener("click",function(){window.print()});
+reset();
+if(location.hash==="#result") finish();
+})();
+</script>
+</body>
+</html>
