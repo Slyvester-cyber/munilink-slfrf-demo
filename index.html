@@ -4,11 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SLFRF Closeout Check, sample run | MuniLink</title>
+<meta name="description" content="Sample run of MuniLink's SLFRF Closeout Check on Sample Creek, a made-up town. The demo walks 17 invented closeout records and shows what is on file, missing, or needs a person. Sample data only; not an audit opinion.">
+<link rel="canonical" href="https://munilink.co.za/slfrf-demo">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MuniLink">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="SLFRF Closeout Check, sample run | MuniLink">
+<meta property="og:description" content="Sample run of MuniLink's SLFRF Closeout Check on Sample Creek, a made-up town. The demo walks 17 invented closeout records and shows what is on file, missing, or needs a person. Sample data only; not an audit opinion.">
+<meta property="og:url" content="https://munilink.co.za/slfrf-demo">
+<meta property="og:image" content="https://munilink.co.za/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MuniLink: Audit evidence, ready before the auditors arrive.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SLFRF Closeout Check, sample run | MuniLink">
+<meta name="twitter:description" content="Sample run of MuniLink's SLFRF Closeout Check on Sample Creek, a made-up town. The demo walks 17 invented closeout records and shows what is on file, missing, or needs a person. Sample data only; not an audit opinion.">
+<meta name="twitter:image" content="https://munilink.co.za/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"MuniLink","url":"https://munilink.co.za/","logo":"https://munilink.co.za/icon-512.png","email":"slyvester@munilink.co.za","telephone":"+27 63 775 9540","address":{"@type":"PostalAddress","addressLocality":"Gqeberha","addressRegion":"Eastern Cape","addressCountry":"ZA"},"@id":"https://munilink.co.za/#organization"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://munilink.co.za/slfrf-demo#webpage","url":"https://munilink.co.za/slfrf-demo","name":"SLFRF Closeout Check, sample run | MuniLink","description":"Sample run of MuniLink's SLFRF Closeout Check on Sample Creek, a made-up town. The demo walks 17 invented closeout records and shows what is on file, missing, or needs a person. Sample data only; not an audit opinion.","inLanguage":"en-US","publisher":{"@id":"https://munilink.co.za/#organization"},"about":{"@id":"https://munilink.co.za/#organization"},"mainEntity":{"@id":"https://munilink.co.za/slfrf-demo#app"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","@id":"https://munilink.co.za/slfrf-demo#app","name":"SLFRF Closeout Check sample run","url":"https://munilink.co.za/slfrf-demo","applicationCategory":"GovernmentApplication","operatingSystem":"Any (runs in the browser)","description":"A browser demo that replays one stored SLFRF Closeout Check on Sample Creek, a fictional town. It checks 17 invented records and shows the document and page each result rests on, or a plain note that the record is missing. Sample data only; nothing is sent anywhere.","inLanguage":"en-US","publisher":{"@id":"https://munilink.co.za/#organization"},"isPartOf":{"@id":"https://munilink.co.za/slfrf-demo#webpage"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Roboto+Condensed:wght@400..700&display=swap">
-
-<meta name="description" content="A sample run of MuniLink's SLFRF Closeout Check on a made-up town, Sample Creek. Sample data only.">
 <meta name="theme-color" content="#05100f">
 <link rel="icon" href="https://raw.githubusercontent.com/Slyvester-cyber/MuniLink-Landing-page/main/assets/munilink-logo.png">
 <style>
@@ -42,6 +59,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .notice .wrap{padding-block:8px}
 .top{border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:.85rem;padding-block:14px}
+.top a.brand{display:flex;align-items:center;gap:.85rem;color:inherit;text-decoration:none}
+.top a.brand:hover{color:inherit}
+.top a.brand:hover b{color:var(--accent)}
 .top img{width:42px;height:42px;object-fit:cover;object-position:center;border-radius:50%;background:#020606;border:1px solid rgba(99,245,200,.45);box-shadow:0 0 24px rgba(99,245,200,.18);display:block}
 .top b{display:block;font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:1rem;font-weight:760;letter-spacing:-.02em;line-height:1}
 .top span{display:block;margin-top:.25rem;font-size:.63rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -133,6 +153,8 @@ footer{border-top:1px solid var(--line)}
 footer .wrap{padding-block:18px 24px;font-size:.84rem;color:var(--muted)}
 footer b{font-weight:700;color:var(--head)}
 footer p + p{margin-top:4px;color:var(--muted);font-size:.875rem}
+footer .links{margin-top:10px}
+footer .links a{display:inline-block;padding-block:6px}
 
 @media (max-width:900px){
   .main{grid-template-columns:minmax(0,1fr)}
@@ -210,14 +232,16 @@ footer p + p{margin-top:4px;color:var(--muted);font-size:.875rem}
 
 <div class="notice"><div class="wrap">Sample data. Sample Creek is a made-up town, and every record below is invented.</div></div>
 <header class="top"><div class="wrap">
-  <img src="https://raw.githubusercontent.com/Slyvester-cyber/MuniLink-Landing-page/main/assets/munilink-logo.png" alt="" width="40" height="38">
-  <div><b>MuniLink</b><span>SLFRF Closeout Check, sample run</span></div>
+  <a class="brand" href="https://munilink.co.za/">
+    <img src="https://raw.githubusercontent.com/Slyvester-cyber/MuniLink-Landing-page/main/assets/munilink-logo.png" alt="" width="40" height="38">
+    <div><b>MuniLink</b><span>SLFRF Closeout Check, sample run</span></div>
+  </a>
 </div></header>
 
 <main class="wrap main">
   <div class="intro">
     <h1>What is in the closeout file, and what isn’t</h1>
-    <p>The check looks for 17 records behind one town’s SLFRF award. Each one ends with the document and page it rests on, or a plain note that it is missing.</p>
+    <p>The check looks for 17 records behind one town’s SLFRF award. Each one ends with the document and page it rests on, or a plain note that it is missing. This sample sits beside the <a href="https://munilink.co.za/slfrf">SLFRF closeout page</a>.</p>
   </div>
 
   <section class="sum" aria-label="Result">
@@ -266,6 +290,7 @@ footer p + p{margin-top:4px;color:var(--muted);font-size:.875rem}
 <footer><div class="wrap">
   <p><b>Sample data only. Guidance only, not an audit opinion.</b></p>
   <p>Rules checked against US Treasury’s SLFRF guidance and 2 CFR 200 on December 22, 2026. Treasury’s current guidance governs.</p>
+  <p class="links">Back to <a href="https://munilink.co.za/slfrf">SLFRF closeout</a> or the <a href="https://munilink.co.za/">MuniLink homepage</a>. To talk through a real file, <a href="https://cal.com/munilink/munilink-discovery-call" target="_blank" rel="noopener">book a discovery call<span class="vh"> (opens in a new tab)</span></a>.</p>
 </div></footer>
 
 <script>
