@@ -80,3 +80,12 @@ test("interactive demo markup is unchanged", () => {
   assert.match(html, /GROUPS=\[/);
   assert.match(html, /if\(location\.hash==="#result"\) finish\(\);/);
 });
+
+test("visible links point back to the main site and booking page", () => {
+  assert.match(html, /href="https:\/\/munilink\.co\.za\/slfrf"/);
+  assert.match(html, /href="https:\/\/munilink\.co\.za\/"/);
+  assert.match(html, /href="https:\/\/cal\.com\/munilink\/munilink-discovery-call"/);
+  assert.match(html, /<a class="brand" href="https:\/\/munilink\.co\.za\/">/);
+  assert.match(html, /SLFRF closeout page/);
+  assert.match(html, /book a discovery call/);
+});
